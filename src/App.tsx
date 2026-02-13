@@ -10,6 +10,7 @@ import ProductDetails from "./pages/ProductDetails";
 import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 import Success from "./pages/Success";
+import Category from "./pages/Category";
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
@@ -36,6 +37,7 @@ const App = () => (
           <ScrollToTopHandler />
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/category/:slug" element={<Category />} />
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
