@@ -5,11 +5,13 @@ import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
+import SearchDialog from "@/components/SearchDialog";
 
 const Navbar = () => {
   const { itemCount } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
@@ -63,9 +65,10 @@ const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="icon" className="hover:text-primary">
+          <Button variant="ghost" size="icon" className="hover:text-primary" onClick={() => setSearchOpen(true)}>
             <Search className="w-5 h-5" />
           </Button>
+          <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
           
           <Link to="/cart">
             <Button variant="ghost" size="icon" className="relative hover:text-primary">

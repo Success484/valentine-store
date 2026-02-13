@@ -70,10 +70,10 @@ const Index = () => {
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { name: "Flowers", image: "https://images.unsplash.com/photo-1595356247333-899175317769?auto=format&fit=crop&q=80&w=400", count: "24 Items" },
-              { name: "Chocolates", image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&q=80&w=400", count: "18 Items" },
-              { name: "Jewelry", image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=400", count: "12 Items" },
-              { name: "Gift Sets", image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&q=80&w=400", count: "30 Items" },
+              { name: "Flowers", slug: "flowers", image: "https://images.unsplash.com/photo-1595356247333-899175317769?auto=format&fit=crop&q=80&w=400", count: "24 Items" },
+              { name: "Chocolates", slug: "chocolates", image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&q=80&w=400", count: "18 Items" },
+              { name: "Jewelry", slug: "gifts", image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&q=80&w=400", count: "12 Items" },
+              { name: "Gift Sets", slug: "gifts", image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&q=80&w=400", count: "30 Items" },
             ].map((category, idx) => (
               <motion.div
                 key={category.name}
@@ -83,6 +83,7 @@ const Index = () => {
                 transition={{ delay: idx * 0.1 }}
                 className="group relative h-64 md:h-80 rounded-2xl overflow-hidden cursor-pointer shadow-md"
               >
+                <Link to={`/category/${category.slug}`} className="absolute inset-0 z-10" />
                 <img 
                   src={category.image} 
                   alt={category.name}
